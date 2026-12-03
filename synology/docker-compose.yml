@@ -3,7 +3,7 @@ services:
         # two ways to enable Playwright:
         # * comment out marked lines, then use this image instead: diygod/rsshub:chromium-bundled
         # * (consumes more disk space and memory) leave everything unchanged
-        image: diygod/rsshub # or ghcr.io/diygod/rsshub
+        image: ghcr.evimo.cc/diygod/rsshub
         container_name: rsshub
         restart: always
         ports:
@@ -16,9 +16,10 @@ services:
         depends_on:
             - redis
             - browserless # marked
-        env_file: ../.env
+        # env_file: ../.env
         environment:
             NODE_ENV: production
+            PROXY_URI: ${PROXY_URI}
             CACHE_TYPE: redis
             REDIS_URL: 'redis://redis:6379/'
             PLAYWRIGHT_CDP_ENDPOINT: 'ws://browserless:3000?token=${BROWSERLESS_TOKEN:-rsshub}' # marked
@@ -35,7 +36,7 @@ services:
           - cookie-net # rsshub-cookiecloud
 
     browserless: # marked
-        image: ghcr.io/browserless/chromium # marked
+        image: ghcr.evimo.cc/browserless/chromium:v2.65.0 # marked
         container_name: rsshub-browserless # marked
         restart: always # marked
         environment: # marked
@@ -51,7 +52,7 @@ services:
             retries: 3 # marked
 
     redis:
-        image: redis:alpine
+        image: dp.evimo.cc/library/redis:alpine
         container_name: rsshub-redis
         restart: always
         volumes:
